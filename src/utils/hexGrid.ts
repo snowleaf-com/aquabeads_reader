@@ -1,4 +1,4 @@
-import { Grid, Hex, defineGrid, rectangle } from 'honeycomb-grid';
+import { Grid, defineHex, rectangle } from 'honeycomb-grid';
 import { Bead } from '../types';
 
 /**
@@ -7,11 +7,20 @@ import { Bead } from '../types';
 export const HEX_SIZE = 20; // 六角形のサイズ（半径）
 
 /**
+ * Hexクラスを定義
+ */
+export const Hex = defineHex({ dimensions: HEX_SIZE });
+
+/**
+ * Hex型をエクスポート
+ */
+export type Hex = InstanceType<typeof Hex>;
+
+/**
  * グリッドを作成
  */
 export const createGrid = (width: number, height: number): Grid<Hex> => {
-  const HexClass = defineGrid();
-  return rectangle({ width, height, start: [0, 0] });
+  return new Grid(Hex, rectangle({ width, height, start: [0, 0] }));
 };
 
 /**
@@ -27,9 +36,8 @@ export const getHexFromPoint = (
   let nearestHex: Hex | null = null;
 
   for (const hex of grid) {
-    const hexPoint = hex.toPoint();
     const distance = Math.sqrt(
-      Math.pow(x - hexPoint.x, 2) + Math.pow(y - hexPoint.y, 2)
+      Math.pow(x - hex.x, 2) + Math.pow(y - hex.y, 2)
     );
 
     if (distance < HEX_SIZE && distance < minDistance) {

@@ -3,8 +3,8 @@ import { loadImage, warpPerspective } from '../utils/imageProcessing';
 import { useOpenCV } from '../hooks/useOpenCV';
 import { PerspectiveCorners, Point } from '../types';
 import { useBeadStore } from '../store/beadStore';
-import { getHexFromPoint, getHexId } from '../utils/hexGrid';
-import { Grid, Hex } from 'honeycomb-grid';
+import { getHexFromPoint, getHexId, Hex } from '../utils/hexGrid';
+import { Grid } from 'honeycomb-grid';
 import { getPixelColor, matchColor } from '../utils/colorUtils';
 
 interface ImageScannerProps {
@@ -76,13 +76,12 @@ export const ImageScanner = ({ grid, onScanComplete }: ImageScannerProps) => {
 
       // 各グリッドセルに対応する画像上の座標を計算
       for (const hex of grid) {
-        const hexPoint = hex.toPoint();
         // グリッド座標を画像座標に変換（簡易実装）
         const imageX = Math.floor(
-          (hexPoint.x / 400) * warpedImage.width
+          (hex.x / 400) * warpedImage.width
         );
         const imageY = Math.floor(
-          (hexPoint.y / 400) * warpedImage.height
+          (hex.y / 400) * warpedImage.height
         );
 
         if (

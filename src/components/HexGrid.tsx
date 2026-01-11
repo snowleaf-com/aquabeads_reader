@@ -1,8 +1,8 @@
 import { useRef, useState, useCallback } from 'react';
 import { Stage, Layer, Circle, Group } from 'react-konva';
-import { Grid, Hex } from 'honeycomb-grid';
+import { Grid } from 'honeycomb-grid';
 import { useBeadStore } from '../store/beadStore';
-import { HEX_SIZE, getHexFromPoint, getHexId } from '../utils/hexGrid';
+import { HEX_SIZE, getHexFromPoint, getHexId, Hex } from '../utils/hexGrid';
 import { getColorById, EMPTY_COLOR } from '../constants/colors';
 import { Bead } from '../types';
 
@@ -95,7 +95,6 @@ export const HexGrid = ({ width, height, grid }: HexGridProps) => {
         <Layer>
           {/* グリッドの描画 */}
           {Array.from(grid).map((hex) => {
-            const point = hex.toPoint();
             const hexId = getHexId(hex);
             const bead = beads.get(hexId);
             const color = bead
@@ -103,7 +102,7 @@ export const HexGrid = ({ width, height, grid }: HexGridProps) => {
               : EMPTY_COLOR;
 
             return (
-              <Group key={hexId} x={point.x} y={point.y}>
+              <Group key={hexId} x={hex.x} y={hex.y}>
                 <Circle
                   radius={HEX_SIZE * 0.8}
                   fill={color.hex}
